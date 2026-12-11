@@ -1,0 +1,670 @@
+/* =========================================================
+   Bait Al Luban – shared stylesheet
+   Author: Alwaleed Zayid Almaharbi (UWE Web Foundations, Task 2)
+   Layout uses hand-written CSS Grid and Flexbox (no framework).
+   Breakpoints: mobile first, tablet 768px+, desktop 1024px+
+   ========================================================= */
+
+/* ---------- 1. Colour palette and base values (from Task 1) ---------- */
+:root {
+  --green: #1b3d2e;      /* Deep Date-Palm Green */
+  --sand: #d7c19a;       /* Warm Sand */
+  --off-white: #f7f7f2;  /* Off-White */
+  --brass: #8a764f;      /* Muted Brass (decorative only) */
+  --brass-text: #6b5a38; /* darker brass for readable small text */
+  --ink: #1f2420;
+  --white: #ffffff;
+  --radius: 12px;
+  --max-width: 1180px;
+  --font: "Segoe UI", Tahoma, Arial, sans-serif; /* Tahoma also covers Arabic */
+}
+
+/* ---------- 2. Reset and base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--off-white);
+}
+
+img,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  color: var(--green);
+  margin: 0 0 0.6rem;
+}
+
+h1 { font-size: clamp(1.9rem, 5vw, 3rem); }
+h2 { font-size: clamp(1.35rem, 3vw, 1.8rem); }
+h3 { font-size: 1.1rem; }
+
+p { margin: 0 0 1rem; }
+
+a { color: var(--green); }
+
+a:hover { color: var(--brass-text); }
+
+/* Visible keyboard focus on every interactive element */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--brass);
+  outline-offset: 2px;
+}
+
+.container {
+  width: min(100% - 2rem, var(--max-width));
+  margin-inline: auto;
+}
+
+.narrow { max-width: 760px; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  background: var(--green);
+  color: var(--white);
+  padding: 0.5rem 1rem;
+  z-index: 100;
+}
+
+.skip-link:focus { top: 0.5rem; }
+
+/* ---------- 3. Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.3rem;
+  border-radius: 999px;
+  border: 2px solid var(--green);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  min-height: 44px; /* large touch target */
+}
+
+.btn-primary {
+  background: var(--green);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background: #275740;
+  color: var(--white);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--green);
+}
+
+.btn-outline:hover {
+  background: var(--sand);
+  color: var(--green);
+}
+
+.btn-block { width: 100%; }
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+/* ---------- 4. Header and navigation ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--green);
+  color: var(--white);
+}
+
+.header-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding-block: 0.75rem;
+}
+
+.logo {
+  color: var(--white);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.logo:hover { color: var(--sand); }
+
+.logo-ar {
+  color: var(--sand);
+  font-weight: 400;
+}
+
+.nav-toggle {
+  background: transparent;
+  color: var(--white);
+  border: 2px solid var(--sand);
+  border-radius: 8px;
+  font-size: 1.4rem;
+  width: 48px;
+  height: 44px;
+  cursor: pointer;
+}
+
+/* Mobile: nav is hidden until the toggle adds .is-open */
+.site-nav {
+  grid-column: 1 / -1;
+  display: none;
+}
+
+.site-nav.is-open { display: block; }
+
+.site-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav a {
+  display: block;
+  padding: 0.6rem 0;
+  color: var(--white);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: var(--sand);
+}
+
+.header-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.header-actions .btn-primary {
+  flex: 1;
+  background: var(--sand);
+  color: var(--green);
+  border-color: var(--sand);
+}
+
+.lang-btn {
+  background: transparent;
+  color: var(--white);
+  border: 2px solid var(--sand);
+  border-radius: 8px;
+  padding: 0.45rem 0.8rem;
+  font: inherit;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+/* ---------- 5. Sections and page headings ---------- */
+.section { padding-block: 3rem; }
+
+.section-alt { background: var(--white); }
+
+.page-head {
+  padding-block: 2.5rem 0.5rem;
+}
+
+.lead {
+  font-size: 1.15rem;
+  max-width: 60ch;
+}
+
+/* ---------- 6. Hero ---------- */
+.hero {
+  padding-block: 2.5rem;
+  background: linear-gradient(180deg, var(--white), var(--off-white));
+}
+
+.hero-grid {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+.hero-collage {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.hero-collage img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+/* ---------- 7. Responsive grid system (own code) ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;   /* mobile: one column */
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.split {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+.split > img {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+/* ---------- 8. Cards ---------- */
+.card {
+  background: var(--white);
+  border: 1px solid #e2dccd;
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.card img,
+.card-placeholder {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card-placeholder {
+  display: grid;
+  place-items: center;
+  background: var(--sand);
+  color: var(--green);
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.card-body { padding: 1rem; }
+
+.card-body p {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+}
+
+.ar-name {
+  display: block;
+  color: var(--brass-text);
+  font-weight: 400;
+  font-size: 0.95rem;
+}
+
+.tag {
+  display: inline-block;
+  background: var(--off-white);
+  color: var(--green);
+  border-radius: 999px;
+  padding: 0.1rem 0.7rem;
+  font-size: 0.8rem !important;
+  font-weight: 700;
+}
+
+/* ---------- 9. Menu filters ---------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.filter-btn {
+  background: var(--white);
+  color: var(--green);
+  border: 2px solid var(--green);
+  border-radius: 999px;
+  padding: 0.45rem 1.1rem;
+  font: inherit;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.filter-btn.is-active {
+  background: var(--green);
+  color: var(--white);
+}
+
+.menu-count {
+  color: var(--brass-text);
+  font-size: 0.95rem;
+}
+
+/* Cards hidden by the filter */
+.dish-card.is-hidden { display: none; }
+
+.cta-box {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background: var(--white);
+  border: 2px solid var(--sand);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+}
+
+.cta-box p {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+/* ---------- 10. Gallery ---------- */
+.gallery-item {
+  margin: 0;
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.gallery-item figcaption {
+  padding: 0.6rem 1rem;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.check-list { padding-inline-start: 1.2rem; }
+
+.check-list li { margin-bottom: 0.5rem; }
+
+/* ---------- 11. Visit page and map ---------- */
+.visit-grid,
+.reserve-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.info-stack {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+.info-card {
+  background: var(--white);
+  border: 1px solid #e2dccd;
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+}
+
+.info-card h2 { font-size: 1.15rem; }
+
+.info-card p:last-child { margin-bottom: 0; }
+
+.map {
+  width: 100%;
+  height: 300px;
+  border: 0;
+  border-radius: var(--radius);
+}
+
+.map-large { height: 420px; }
+
+/* ---------- 12. Form ---------- */
+.form-card {
+  background: var(--white);
+  border: 1px solid #e2dccd;
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.field label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  font: inherit;
+  border: 2px solid #b9b3a4;
+  border-radius: 8px;
+  background: var(--white);
+}
+
+/* Show the HTML5 validation state while the user is typing */
+.field input:focus:invalid,
+.field textarea:focus:invalid {
+  border-color: #b3261e;
+}
+
+.field input:focus:valid {
+  border-color: var(--green);
+}
+
+.check-field {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.check-field input {
+  width: 22px;
+  height: 22px;
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+}
+
+.check-field label { font-weight: 400; }
+
+.privacy {
+  background: var(--off-white);
+  border-inline-start: 4px solid var(--sand);
+  padding: 0.75rem 1rem;
+  font-size: 0.92rem;
+}
+
+.confirmation { text-align: center; }
+
+.tick {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--white);
+  font-size: 2rem;
+  line-height: 64px;
+}
+
+.note { margin-top: 1rem; }
+
+/* ---------- 13. Footer ---------- */
+.site-footer {
+  background: var(--green);
+  color: var(--off-white);
+  padding-top: 2.5rem;
+  margin-top: 2rem;
+}
+
+.site-footer h2 {
+  color: var(--sand);
+  font-size: 1.05rem;
+}
+
+.site-footer a { color: var(--off-white); }
+
+.site-footer a:hover { color: var(--sand); }
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.footer-grid p { margin: 0; }
+
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  margin-top: 2rem;
+  padding-block: 1rem;
+  font-size: 0.88rem;
+}
+
+.footer-bottom p { margin: 0.2rem 0; }
+
+/* ---------- 14. Tablet (768px and wider) ---------- */
+@media (min-width: 768px) {
+  .grid-3,
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+
+  .form-grid { grid-template-columns: repeat(3, 1fr); }
+
+  .field-wide { grid-column: 1 / -1; }
+
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .split { grid-template-columns: 2fr 3fr; }
+
+  .split-reverse > img { order: 2; }
+
+  .hero-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- 15. Desktop (1024px and wider) ---------- */
+@media (min-width: 1024px) {
+  .header-inner { grid-template-columns: auto 1fr auto; }
+
+  .nav-toggle { display: none; }
+
+  .site-nav {
+    grid-column: auto;
+    display: block;
+  }
+
+  .site-nav ul {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+
+  .site-nav a {
+    border: 0;
+    padding: 0.4rem 0;
+  }
+
+  .site-nav a[aria-current="page"] { border-bottom: 2px solid var(--sand); }
+
+  .header-actions { grid-column: auto; }
+
+  .header-actions .btn-primary { flex: none; }
+
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+  .grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+  .footer-grid { grid-template-columns: repeat(4, 1fr); }
+
+  .visit-grid { grid-template-columns: 2fr 3fr; }
+
+  .reserve-grid { grid-template-columns: 3fr 2fr; }
+
+  .hero-grid { grid-template-columns: 5fr 4fr; }
+}
+
+/* ---------- 16. Arabic (right-to-left) adjustments ---------- */
+[dir="rtl"] body,
+[dir="rtl"] .btn,
+[dir="rtl"] input,
+[dir="rtl"] textarea {
+  font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+}
+
+[dir="rtl"] .skip-link {
+  left: auto;
+  right: 1rem;
+}
+
+/* Date, time, phone, email and number fields stay left-to-right in Arabic */
+[dir="rtl"] input[type="date"],
+[dir="rtl"] input[type="time"],
+[dir="rtl"] input[type="tel"],
+[dir="rtl"] input[type="email"],
+[dir="rtl"] input[type="number"] {
+  direction: ltr;
+  text-align: right;
+}
+
+/* On Windows set to Arabic, Edge and Chrome draw their own date hint
+   (day/month/year in Arabic) with the letters reversed. The hint is
+   hidden while the field is empty; the chosen date still shows. */
+.field input[type="date"]:invalid:not(:focus)::-webkit-datetime-edit {
+  color: transparent;
+}
+
+.hint {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--brass-text);
+}

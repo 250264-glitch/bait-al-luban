@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu | Bait Al Luban</title>
+  <meta name="description" content="Bait Al Luban menu: Omani starters, main dishes, desserts and drinks with short descriptions.">
+  <!-- One shared stylesheet for all pages -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Skip link for keyboard and screen-reader users -->
+  <a class="skip-link" href="#main" data-ar="انتقل إلى المحتوى">Skip to content</a>
+
+  <!-- ===== Site header (same on every page) ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Bait Al Luban <span class="logo-ar" lang="ar">بيت اللبان</span></a>
+
+      <!-- Mobile menu button: shown on small screens only (see main.js) -->
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span aria-hidden="true">&#9776;</span><span class="visually-hidden">Open navigation</span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <ul>
+        <li><a href="index.html" data-ar="الرئيسية">Home</a></li>
+        <li><a href="story.html" data-ar="قصتنا">Our Story</a></li>
+        <li><a href="menu.html" aria-current="page" data-ar="قائمة الطعام">Menu</a></li>
+        <li><a href="gallery.html" data-ar="المعرض">Gallery</a></li>
+        <li><a href="visit.html" data-ar="زورونا">Visit Us</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Language switch: main.js swaps the English text for the data-ar text -->
+        <button id="lang-toggle" class="lang-btn" type="button" lang="ar">عربي</button>
+        <a class="btn btn-primary" href="reservations.html" data-ar="احجز طاولة">Reserve a Table</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <h1 data-ar="قائمة الطعام">Menu</h1>
+        <p class="lead" data-ar="أطباق عُمانية مع وصف قصير لكل طبق. الأسعار الحالية متوفرة في المطعم.">Omani dishes with a short description of each one. Current prices are available at the restaurant.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Category filter: main.js shows/hides cards by data-category -->
+        <div id="menu-filters" class="filters" role="group" aria-label="Filter menu by category">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true" data-ar="الكل">All</button>
+          <button type="button" class="filter-btn" data-filter="starter" aria-pressed="false" data-ar="المقبلات">Starters</button>
+          <button type="button" class="filter-btn" data-filter="main" aria-pressed="false" data-ar="الأطباق الرئيسية">Main dishes</button>
+          <button type="button" class="filter-btn" data-filter="dessert" aria-pressed="false" data-ar="الحلويات">Desserts</button>
+          <button type="button" class="filter-btn" data-filter="drink" aria-pressed="false" data-ar="المشروبات">Drinks</button>
+        </div>
+        <p id="menu-count" class="menu-count" aria-live="polite">Showing 10 dishes</p>
+
+        <div id="menu-grid" class="grid grid-4">
+          <article class="card dish-card" data-category="starter">
+            <img src="images/sambusa.jpg" alt="Crispy sambusa triangles with a red dipping sauce" width="220" height="220" loading="lazy">
+            <div class="card-body">
+              <h3>Sambusa <span class="ar-name" lang="ar">سمبوسة</span></h3>
+              <p data-ar="مثلثات عجين مقرمشة محشوة باللحم المفروم المتبّل.">Crisp pastry triangles filled with spiced minced meat.</p>
+            </div>
+          </article>
+          <article class="card dish-card" data-category="starter">
+            <img src="images/lentil-soup.jpg" alt="Bowl of lentil soup topped with crispy pieces and a slice of lime" width="220" height="220" loading="lazy">
+            <div class="card-body">
+              <h3>Shorbat Adass <span class="ar-name" lang="ar">شوربة العدس</span></h3>
+              <p data-ar="شوربة عدس بالبهارات العُمانية.">Lentil soup with Omani spices.</p>
+            <p class="tag" data-ar="نباتي">Vegetarian</p>
+            </div>
+          </article>
+          <article class="card dish-card" data-category="main">
+            <img src="images/shuwa.jpg" alt="Shuwa lamb served on spiced rice" width="220" height="220" loading="lazy">
+            <div class="card-body">
+              <h3>Shuwa <span class="ar-name" lang="ar">شواء</span></h3>
+              <p data-ar="لحم متبّل بالبهارات العُمانية ومطهو ببطء، يقدّم مع الأرز.">Lamb marinated in Omani spices and slow-cooked, served with rice.</p>
+            </div>
+          </article>
+          <article class="card dish-card" data-category="main">
+            <img src="images/harees.jpg" alt="Harees topped with ghee and herbs" width="220" height="220" loading="lazy">
+            <div class="card-body">
+              <h3>Harees Dijaj <span class="ar-name" lang="ar">هريس الدجاج</span></h3>
+              <p data-ar="قمح ودجاج مطهوان ببطء حتى النعومة مع السمن.">Wheat and chicken cooked slowly until smooth, finished with ghee.</p>
+            </div>
+          </article>
+          <article class="card dish-card" data-category="main">
+            <img src="images/arsiya.jpg" alt="Arsiya with sauce on a white plate" width="220" height="220" loading="lazy">
+            <div class="card-body">
+              <h3>Arsiya <span class="ar-name" lang="ar">عرسية</span></h3>
+              <p data-ar="أرز ولحم مطهوان معاً حتى النعومة، طبق الأعراس والأعياد.">Rice and meat cooked together until soft, a dish served at weddings and Eid.</p>
+            </div>
+          </article>
+          <article class="card dish-card" data-category="dessert">
+            <img src="images/aqras.jpg" alt="Omani pancakes (aqras) with honey being poured over them" width="220" height="220" loading="lazy">
+            <div class="card-body">
+              <h3>Aqras <span class="ar-name" lang="ar">أقراص</span></h3>
+              <p data-ar="فطائر عُمانية تقدّم مع صوص العسل.">Omani pancakes served with honey.</p>
+            </div>
+          </article>
+          <article class="card dish-card" data-category="dessert">
+            <img src="images/khbeesa.jpg" alt="Three khabeesa cakes served with a scoop of ice cream" width="220" height="220" loading="lazy">
+            <div class="card-body">
+              <h3>Khabeesa <span class="ar-name" lang="ar">خبيصة</span></h3>
+              <p data-ar="حلوى عُمانية تقليدية بلمسة عصرية، تقدّم مع الآيس كريم.">A traditional Omani sweet with a modern twist, served with ice cream.</p>
+            </div>
+          </article>
+          <article class="card dish-card" data-category="dessert">
+            <img src="images/umm-ali.jpg" alt="Umm Ali in a small copper bowl topped with nuts and rose petals" width="220" height="220" loading="lazy">
+            <div class="card-body">
+              <h3>Umm Ali <span class="ar-name" lang="ar">حلا أم علي</span></h3>
+              <p data-ar="طبقات من العجين مخبوزة بالحليب ومزيّنة بالمكسرات وورق الورد، تقدّم دافئة.">Warm layers of pastry baked with milk and topped with nuts and rose petals.</p>
+            </div>
+          </article>
+          <article class="card dish-card" data-category="drink">
+            <img src="images/karak-tea.jpg" alt="Karak tea being poured into small glasses on a wooden tray" width="220" height="220" loading="lazy">
+            <div class="card-body">
+              <h3>Karak Tea <span class="ar-name" lang="ar">شاي كرك</span></h3>
+              <p data-ar="شاي قوي مع الحليب والهيل والسكر.">Strong tea brewed with milk, cardamom and sugar.</p>
+            </div>
+          </article>
+          <article class="card dish-card" data-category="drink">
+            <img src="images/omani-coffee.jpg" alt="Golden Omani coffee pot (dallah) with two small coffee cups" width="220" height="220" loading="lazy">
+            <div class="card-body">
+              <h3>Omani Coffee Pot <span class="ar-name" lang="ar">دلة قهوة عُمانية</span></h3>
+              <p data-ar="قهوة خفيفة التحميص بالهيل تقدّم مع التمر.">Lightly roasted coffee with cardamom, served with dates.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Call to action -->
+        <div class="cta-box">
+          <p data-ar="جاهز تزورنا؟">Ready to dine with us?</p>
+          <a class="btn btn-primary" href="reservations.html" data-ar="احجز طاولة">Reserve a Table</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Site footer (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <section>
+        <h2 data-ar="بيت اللبان">Bait Al Luban</h2>
+        <p data-ar="شارع الميناء، كورنيش مطرح">Al Mina Street, Muttrah Corniche</p>
+        <p data-ar="مسقط، سلطنة عُمان">Muscat, Oman</p>
+      </section>
+      <section>
+        <h2 data-ar="الصفحات">Pages</h2>
+        <ul class="footer-links">
+          <li><a href="index.html" data-ar="الرئيسية">Home</a></li>
+          <li><a href="story.html" data-ar="قصتنا">Our Story</a></li>
+          <li><a href="menu.html" data-ar="قائمة الطعام">Menu</a></li>
+          <li><a href="gallery.html" data-ar="المعرض">Gallery</a></li>
+          <li><a href="visit.html" data-ar="زورونا">Visit Us</a></li>
+          <li><a href="reservations.html" data-ar="الحجوزات">Reservations</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2 data-ar="تواصل معنا">Contact</h2>
+        <ul class="footer-links">
+          <li><a href="tel:+96824711842">+968 2471 1842</a></li>
+          <li><a href="https://wa.me/96894579457" target="_blank" rel="noopener">WhatsApp +968 9457 9457</a></li>
+          <li data-ar="يومياً ١٢:٠٠ ظهراً – ١١:٠٠ مساءً">Daily 12:00 noon – 11:00 pm</li>
+        </ul>
+      </section>
+      <section>
+        <h2 data-ar="تابعنا">Follow us</h2>
+        <ul class="footer-links">
+          <li><a href="https://www.instagram.com/bait_al_luban/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://baitalluban.com/" target="_blank" rel="noopener" data-ar="الموقع الرسمي">Official website</a></li>
+        </ul>
+      </section>
+    </div>
+    <div class="container footer-bottom">
+      <p data-ar="مشروع طالب لمادة Web Foundations ‏(UWE) – ليس الموقع الرسمي للمطعم.">Student project for UWE Web Foundations (UFCFTN-30-0) – not the restaurant's official website.</p>
+      <p>&copy; <span id="year">2026</span> Alwaleed Zayid Almaharbi</p>
+    </div>
+  </footer>
+
+  <!-- Shared JavaScript file -->
+  <script src="js/main.js"></script>
+</body>
+</html>

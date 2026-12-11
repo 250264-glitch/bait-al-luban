@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reservations | Bait Al Luban</title>
+  <meta name="description" content="Request a table at Bait Al Luban, Muttrah, or book directly by phone or WhatsApp.">
+  <!-- One shared stylesheet for all pages -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Skip link for keyboard and screen-reader users -->
+  <a class="skip-link" href="#main" data-ar="انتقل إلى المحتوى">Skip to content</a>
+
+  <!-- ===== Site header (same on every page) ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Bait Al Luban <span class="logo-ar" lang="ar">بيت اللبان</span></a>
+
+      <!-- Mobile menu button: shown on small screens only (see main.js) -->
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span aria-hidden="true">&#9776;</span><span class="visually-hidden">Open navigation</span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <ul>
+        <li><a href="index.html" data-ar="الرئيسية">Home</a></li>
+        <li><a href="story.html" data-ar="قصتنا">Our Story</a></li>
+        <li><a href="menu.html" data-ar="قائمة الطعام">Menu</a></li>
+        <li><a href="gallery.html" data-ar="المعرض">Gallery</a></li>
+        <li><a href="visit.html" data-ar="زورونا">Visit Us</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Language switch: main.js swaps the English text for the data-ar text -->
+        <button id="lang-toggle" class="lang-btn" type="button" lang="ar">عربي</button>
+        <a class="btn btn-primary" href="reservations.html" data-ar="احجز طاولة">Reserve a Table</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <h1 data-ar="الحجوزات">Reservations</h1>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container reserve-grid">
+        <!-- Booking form: HTML5 validation (required, type, min/max, pattern) -->
+        <div class="form-card">
+          <form id="booking-form" action="reservations.html" method="post">
+            <h2 data-ar="اطلب حجز طاولة">Request a table</h2>
+            <div class="form-grid">
+              <div class="field">
+                <label for="name" data-ar="الاسم الكامل">Full name</label>
+                <input id="name" name="name" type="text" required minlength="2" maxlength="60" autocomplete="name" placeholder="Your name" data-ar-placeholder="اسمك">
+              </div>
+              <div class="field">
+                <label for="phone" data-ar="الهاتف / واتساب">Phone / WhatsApp</label>
+                <input id="phone" name="phone" type="tel" required pattern="\+?[0-9 ]{8,15}" autocomplete="tel" placeholder="+968 9XXX XXXX" title="8 to 15 digits, for example +968 9123 4567">
+              </div>
+              <div class="field field-wide">
+                <label for="email" data-ar="البريد الإلكتروني">Email</label>
+                <input id="email" name="email" type="email" required autocomplete="email" placeholder="name@example.com">
+              </div>
+              <div class="field">
+                <label for="date" data-ar="التاريخ">Date</label>
+                <input id="date" name="date" type="date" required aria-describedby="date-hint">
+                <small id="date-hint" class="hint" data-ar="اضغط أيقونة التقويم لاختيار التاريخ">Click the calendar icon to choose a date</small>
+              </div>
+              <div class="field">
+                <label for="time" data-ar="الوقت">Time</label>
+                <input id="time" name="time" type="time" required min="12:00" max="22:30" title="Between 12:00 and 22:30">
+              </div>
+              <div class="field">
+                <label for="guests" data-ar="عدد الضيوف">Guests</label>
+                <input id="guests" name="guests" type="number" required min="1" max="20" value="2">
+              </div>
+              <div class="field field-wide">
+                <label for="notes" data-ar="ملاحظات (اختياري)">Notes (optional)</label>
+                <textarea id="notes" name="notes" rows="3" maxlength="300" placeholder="Dietary needs, occasion" data-ar-placeholder="احتياجات غذائية، مناسبة"></textarea>
+              </div>
+            </div>
+
+            <!-- Privacy information -->
+            <p class="privacy" data-ar="الخصوصية: نستخدم بياناتك فقط للرد على طلب الحجز، ولا نشاركها مع أي جهة. هذا نموذج تجريبي ولا يتم حفظ أو إرسال أي بيانات.">Privacy: your details are used only to reply to your booking request and are never shared. This is a student demo form, so no data is stored or sent.</p>
+            <div class="field check-field">
+              <input id="consent" name="consent" type="checkbox" required>
+              <label for="consent" data-ar="أوافق على استخدام بياناتي للرد على طلب الحجز.">I agree to my details being used to reply to this request.</label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" data-ar="إرسال طلب الحجز">Request Reservation</button>
+          </form>
+
+          <!-- Confirmation state: hidden until the form is valid (main.js) -->
+          <div id="confirmation" class="confirmation" tabindex="-1" hidden>
+            <p class="tick" aria-hidden="true">&#10003;</p>
+            <h2 data-ar="تم استلام الطلب">Request received</h2>
+            <p id="confirm-summary"></p>
+            <p data-ar="سنتواصل معك عبر الهاتف أو واتساب لتأكيد الحجز.">We will contact you by phone or WhatsApp to confirm your table.</p>
+            <a class="btn btn-outline" href="index.html" data-ar="العودة للرئيسية">Back to Home</a>
+          </div>
+        </div>
+
+        <aside class="info-stack">
+          <div class="info-card">
+            <h2 data-ar="تفضّل الحجز مباشرة؟">Prefer to book directly?</h2>
+            <div class="btn-row">
+              <a class="btn btn-outline" href="tel:+96824711842" data-ar="اتصال">Call</a>
+              <a class="btn btn-outline" href="https://wa.me/96894579457" target="_blank" rel="noopener">WhatsApp</a>
+            </div>
+            <p data-ar="يومياً ١٢:٠٠ ظهراً – ١١:٠٠ مساءً">Daily 12:00 noon – 11:00 pm</p>
+          </div>
+          <div class="info-card">
+            <h2 data-ar="التعديل والإلغاء">Changes and cancellations</h2>
+            <p data-ar="للتعديل أو الإلغاء، تواصل معنا بالهاتف أو واتساب في أقرب وقت. للمجموعات الأكبر من ٢٠ شخصاً، اتصل بنا مباشرة.">To change or cancel, call or WhatsApp us as early as possible. For groups larger than 20, please call us directly.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Site footer (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <section>
+        <h2 data-ar="بيت اللبان">Bait Al Luban</h2>
+        <p data-ar="شارع الميناء، كورنيش مطرح">Al Mina Street, Muttrah Corniche</p>
+        <p data-ar="مسقط، سلطنة عُمان">Muscat, Oman</p>
+      </section>
+      <section>
+        <h2 data-ar="الصفحات">Pages</h2>
+        <ul class="footer-links">
+          <li><a href="index.html" data-ar="الرئيسية">Home</a></li>
+          <li><a href="story.html" data-ar="قصتنا">Our Story</a></li>
+          <li><a href="menu.html" data-ar="قائمة الطعام">Menu</a></li>
+          <li><a href="gallery.html" data-ar="المعرض">Gallery</a></li>
+          <li><a href="visit.html" data-ar="زورونا">Visit Us</a></li>
+          <li><a href="reservations.html" data-ar="الحجوزات">Reservations</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2 data-ar="تواصل معنا">Contact</h2>
+        <ul class="footer-links">
+          <li><a href="tel:+96824711842">+968 2471 1842</a></li>
+          <li><a href="https://wa.me/96894579457" target="_blank" rel="noopener">WhatsApp +968 9457 9457</a></li>
+          <li data-ar="يومياً ١٢:٠٠ ظهراً – ١١:٠٠ مساءً">Daily 12:00 noon – 11:00 pm</li>
+        </ul>
+      </section>
+      <section>
+        <h2 data-ar="تابعنا">Follow us</h2>
+        <ul class="footer-links">
+          <li><a href="https://www.instagram.com/bait_al_luban/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://baitalluban.com/" target="_blank" rel="noopener" data-ar="الموقع الرسمي">Official website</a></li>
+        </ul>
+      </section>
+    </div>
+    <div class="container footer-bottom">
+      <p data-ar="مشروع طالب لمادة Web Foundations ‏(UWE) – ليس الموقع الرسمي للمطعم.">Student project for UWE Web Foundations (UFCFTN-30-0) – not the restaurant's official website.</p>
+      <p>&copy; <span id="year">2026</span> Alwaleed Zayid Almaharbi</p>
+    </div>
+  </footer>
+
+  <!-- Shared JavaScript file -->
+  <script src="js/main.js"></script>
+</body>
+</html>

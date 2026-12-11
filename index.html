@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | Bait Al Luban</title>
+  <meta name="description" content="Bait Al Luban: traditional Omani restaurant on the Muttrah Corniche, Muscat. Menu, location and reservations.">
+  <!-- One shared stylesheet for all pages -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Skip link for keyboard and screen-reader users -->
+  <a class="skip-link" href="#main" data-ar="انتقل إلى المحتوى">Skip to content</a>
+
+  <!-- ===== Site header (same on every page) ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Bait Al Luban <span class="logo-ar" lang="ar">بيت اللبان</span></a>
+
+      <!-- Mobile menu button: shown on small screens only (see main.js) -->
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span aria-hidden="true">&#9776;</span><span class="visually-hidden">Open navigation</span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <ul>
+        <li><a href="index.html" aria-current="page" data-ar="الرئيسية">Home</a></li>
+        <li><a href="story.html" data-ar="قصتنا">Our Story</a></li>
+        <li><a href="menu.html" data-ar="قائمة الطعام">Menu</a></li>
+        <li><a href="gallery.html" data-ar="المعرض">Gallery</a></li>
+        <li><a href="visit.html" data-ar="زورونا">Visit Us</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Language switch: main.js swaps the English text for the data-ar text -->
+        <button id="lang-toggle" class="lang-btn" type="button" lang="ar">عربي</button>
+        <a class="btn btn-primary" href="reservations.html" data-ar="احجز طاولة">Reserve a Table</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero: headline, two main actions and a photo collage -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <h1 data-ar="طعم عُمان في قلب مطرح">A taste of Oman in the heart of Muttrah</h1>
+          <p class="lead" data-ar="أطباق عُمانية تقليدية، وضيافة بعبق اللبان، وإطلالة على كورنيش مطرح.">Traditional Omani dishes, frankincense-scented hospitality and views of the Muttrah Corniche.</p>
+          <div class="btn-row">
+            <a class="btn btn-outline" href="menu.html" data-ar="استكشف القائمة">Explore the Menu</a>
+            <a class="btn btn-primary" href="reservations.html" data-ar="احجز طاولة">Reserve a Table</a>
+          </div>
+        </div>
+        <div class="hero-collage">
+          <img src="images/shuwa.jpg" alt="Shuwa served on rice" width="220" height="220">
+          <img src="images/harees.jpg" alt="Ghee being poured over harees" width="220" height="220">
+          <img src="images/aqras.jpg" alt="Omani pancakes (aqras) with honey" width="220" height="220">
+          <img src="images/khbeesa.jpg" alt="Khabeesa served with ice cream" width="220" height="220">
+        </div>
+      </div>
+    </section>
+
+    <!-- Signature dishes: four cards in a responsive grid -->
+    <section class="section">
+      <div class="container">
+        <h2 data-ar="أطباقنا المميزة">Signature dishes</h2>
+        <div class="grid grid-4">
+          <article class="card dish-card" data-category="main">
+            <img src="images/shuwa.jpg" alt="Shuwa lamb served on spiced rice" width="220" height="220" loading="lazy">
+            <div class="card-body">
+              <h3>Shuwa <span class="ar-name" lang="ar">شواء</span></h3>
+              <p data-ar="لحم متبّل بالبهارات العُمانية ومطهو ببطء، يقدّم مع الأرز.">Lamb marinated in Omani spices and slow-cooked, served with rice.</p>
+            </div>
+          </article>
+          <article class="card dish-card" data-category="main">
+            <img src="images/harees.jpg" alt="Harees topped with ghee and herbs" width="220" height="220" loading="lazy">
+            <div class="card-body">
+              <h3>Harees <span class="ar-name" lang="ar">هريس</span></h3>
+              <p data-ar="قمح ودجاج مطهوان ببطء حتى النعومة مع السمن.">Wheat and chicken cooked slowly until smooth, finished with ghee.</p>
+            </div>
+          </article>
+          <article class="card dish-card" data-category="dessert">
+            <img src="images/aqras.jpg" alt="Omani pancakes (aqras) with honey being poured over them" width="220" height="220" loading="lazy">
+            <div class="card-body">
+              <h3>Aqras <span class="ar-name" lang="ar">أقراص</span></h3>
+              <p data-ar="فطائر عُمانية تقدّم مع صوص العسل.">Omani pancakes served with honey.</p>
+            </div>
+          </article>
+          <article class="card dish-card" data-category="dessert">
+            <img src="images/khbeesa.jpg" alt="Three khabeesa cakes served with a scoop of ice cream" width="220" height="220" loading="lazy">
+            <div class="card-body">
+              <h3>Khabeesa <span class="ar-name" lang="ar">خبيصة</span></h3>
+              <p data-ar="حلوى عُمانية تقليدية بلمسة عصرية، تقدّم مع الآيس كريم.">A traditional Omani sweet with a modern twist, served with ice cream.</p>
+            </div>
+          </article>
+        </div>
+        <a class="btn btn-outline" href="menu.html" data-ar="عرض القائمة كاملة ←">View full menu &rarr;</a>
+      </div>
+    </section>
+
+    <!-- Omani hospitality -->
+    <section class="section section-alt">
+      <div class="container split">
+        <img src="images/arsiya.jpg" alt="Arsiya, a traditional Omani rice and meat dish" width="220" height="220">
+        <div>
+          <h2 data-ar="الضيافة العُمانية">Omani hospitality</h2>
+          <p data-ar="في بيت اللبان تبدأ الزيارة بالقهوة العُمانية والتمر، ويكمّلها طعام محضّر بمكونات وبهارات محلية.">At Bait Al Luban a visit begins with Omani coffee and dates, followed by food prepared with local ingredients and spices.</p>
+          <a class="btn btn-outline" href="story.html" data-ar="قصتنا">Our Story</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit summary with map -->
+    <section class="section">
+      <div class="container split">
+        <div>
+          <h2 data-ar="زورونا">Visit us</h2>
+          <p><strong data-ar="العنوان:">Address:</strong> <span data-ar="شارع الميناء، كورنيش مطرح، مسقط">Al Mina Street, Muttrah Corniche, Muscat</span></p>
+          <p><strong data-ar="ساعات العمل:">Opening hours:</strong> <span data-ar="يومياً ١٢:٠٠ ظهراً – ١١:٠٠ مساءً">Daily 12:00 noon – 11:00 pm</span></p>
+          <p><strong data-ar="الهاتف:">Phone:</strong> <a href="tel:+96824711842">+968 2471 1842</a></p>
+          <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=Bait+Al+Luban+Al+Mina+Street+Muttrah+Muscat" target="_blank" rel="noopener" data-ar="احصل على الاتجاهات">Get directions</a>
+        </div>
+        <iframe class="map" src="https://www.google.com/maps?q=Bait+Al+Luban,+Muttrah,+Muscat&amp;output=embed" title="Map showing Bait Al Luban on the Muttrah Corniche" loading="lazy"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Site footer (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <section>
+        <h2 data-ar="بيت اللبان">Bait Al Luban</h2>
+        <p data-ar="شارع الميناء، كورنيش مطرح">Al Mina Street, Muttrah Corniche</p>
+        <p data-ar="مسقط، سلطنة عُمان">Muscat, Oman</p>
+      </section>
+      <section>
+        <h2 data-ar="الصفحات">Pages</h2>
+        <ul class="footer-links">
+          <li><a href="index.html" data-ar="الرئيسية">Home</a></li>
+          <li><a href="story.html" data-ar="قصتنا">Our Story</a></li>
+          <li><a href="menu.html" data-ar="قائمة الطعام">Menu</a></li>
+          <li><a href="gallery.html" data-ar="المعرض">Gallery</a></li>
+          <li><a href="visit.html" data-ar="زورونا">Visit Us</a></li>
+          <li><a href="reservations.html" data-ar="الحجوزات">Reservations</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2 data-ar="تواصل معنا">Contact</h2>
+        <ul class="footer-links">
+          <li><a href="tel:+96824711842">+968 2471 1842</a></li>
+          <li><a href="https://wa.me/96894579457" target="_blank" rel="noopener">WhatsApp +968 9457 9457</a></li>
+          <li data-ar="يومياً ١٢:٠٠ ظهراً – ١١:٠٠ مساءً">Daily 12:00 noon – 11:00 pm</li>
+        </ul>
+      </section>
+      <section>
+        <h2 data-ar="تابعنا">Follow us</h2>
+        <ul class="footer-links">
+          <li><a href="https://www.instagram.com/bait_al_luban/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://baitalluban.com/" target="_blank" rel="noopener" data-ar="الموقع الرسمي">Official website</a></li>
+        </ul>
+      </section>
+    </div>
+    <div class="container footer-bottom">
+      <p data-ar="مشروع طالب لمادة Web Foundations ‏(UWE) – ليس الموقع الرسمي للمطعم.">Student project for UWE Web Foundations (UFCFTN-30-0) – not the restaurant's official website.</p>
+      <p>&copy; <span id="year">2026</span> Alwaleed Zayid Almaharbi</p>
+    </div>
+  </footer>
+
+  <!-- Shared JavaScript file -->
+  <script src="js/main.js"></script>
+</body>
+</html>
