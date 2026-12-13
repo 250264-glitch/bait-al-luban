@@ -273,14 +273,17 @@ textarea:focus-visible {
   border-radius: var(--radius);
 }
 
-/* ---------- 7. Responsive grid system (own code) ---------- */
+/* شبكة الأعمدة المتجاوبة */
+
+/* شبكة الأطباق: عمود واحد في الجوال */
 .grid {
   display: grid;
-  grid-template-columns: 1fr;   /* mobile: one column */
+  grid-template-columns: 1fr;
   gap: 1.25rem;
   margin-bottom: 1.5rem;
 }
 
+/* تقسيم الصورة والنص */
 .split {
   display: grid;
   gap: 2rem;
@@ -573,29 +576,52 @@ textarea:focus-visible {
 
 .footer-bottom p { margin: 0.2rem 0; }
 
-/* ---------- 14. Tablet (768px and wider) ---------- */
+/* تنسيق التابلت */
 @media (min-width: 768px) {
+
+  /* الأعمدة */
   .grid-3,
-  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-4 {
+    grid-template-columns: 1fr 1fr;
+  }
 
-  .form-grid { grid-template-columns: repeat(3, 1fr); }
+  /* نموذج الحجز */
+  .form-grid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
 
-  .field-wide { grid-column: 1 / -1; }
+  .field-wide {
+    grid-column: 1 / -1;
+  }
 
-  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+  /* الفوتر والتقسيمات */
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
 
-  .split { grid-template-columns: 2fr 3fr; }
+  .split {
+    grid-template-columns: 2fr 3fr;
+  }
 
-  .split-reverse > img { order: 2; }
+  .split-reverse > img {
+    order: 2;
+  }
 
-  .hero-grid { grid-template-columns: 1fr 1fr; }
+  .hero-grid {
+    grid-template-columns: 1fr 1fr;
+  }
 }
-
-/* ---------- 15. Desktop (1024px and wider) ---------- */
+/* تنسيق الشاشات الكبيرة */
 @media (min-width: 1024px) {
-  .header-inner { grid-template-columns: auto 1fr auto; }
 
-  .nav-toggle { display: none; }
+  /* الهيدر والقائمة */
+  .header-inner {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .nav-toggle {
+    display: none;
+  }
 
   .site-nav {
     grid-column: auto;
@@ -605,7 +631,7 @@ textarea:focus-visible {
   .site-nav ul {
     display: flex;
     justify-content: center;
-    gap: 1.5rem;
+    gap: 2rem;
   }
 
   .site-nav a {
@@ -613,23 +639,43 @@ textarea:focus-visible {
     padding: 0.4rem 0;
   }
 
-  .site-nav a[aria-current="page"] { border-bottom: 2px solid var(--sand); }
+  .site-nav a[aria-current="page"] {
+    border-bottom: 2px solid var(--sand);
+  }
 
-  .header-actions { grid-column: auto; }
+  .header-actions {
+    grid-column: auto;
+  }
 
-  .header-actions .btn-primary { flex: none; }
+  .header-actions .btn-primary {
+    flex: none;
+  }
 
-  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  /* أعمدة الأطباق والمعرض */
+  .grid-3 {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
 
-  .grid-4 { grid-template-columns: repeat(4, 1fr); }
+  .grid-4 {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+  }
 
-  .footer-grid { grid-template-columns: repeat(4, 1fr); }
+  /* تقسيم الصفحات */
+  .footer-grid {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+  }
 
-  .visit-grid { grid-template-columns: 2fr 3fr; }
+  .visit-grid {
+    grid-template-columns: 2fr 3fr;
+  }
 
-  .reserve-grid { grid-template-columns: 3fr 2fr; }
+  .reserve-grid {
+    grid-template-columns: 3fr 2fr;
+  }
 
-  .hero-grid { grid-template-columns: 5fr 4fr; }
+  .hero-grid {
+    grid-template-columns: 5fr 4fr;
+  }
 }
 
 /* ---------- 16. Arabic (right-to-left) adjustments ---------- */
