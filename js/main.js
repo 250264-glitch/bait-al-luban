@@ -111,40 +111,54 @@ if (filterGroup && menuGrid) {
   });
 }
 
-/* ---------- 4. Reservation form (reservations.html) ----------
-   The browser checks the HTML5 rules first (required, type,
-   min, max, pattern). The submit event only runs when every
-   field is valid; then the confirmation replaces the form. */
+
+/* تجهيز نموذج الحجز */
 const bookingForm = document.getElementById("booking-form");
 const confirmation = document.getElementById("confirmation");
 const confirmSummary = document.getElementById("confirm-summary");
 const dateInput = document.getElementById("date");
 
-// Do not allow dates in the past
+// منع اختيار تاريخ قديم
 if (dateInput) {
   const today = new Date();
-  today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
-  dateInput.min = today.toISOString().slice(0, 10);
+  let month = today.getMonth() + 1;
+  let day = today.getDate();
+
+  if (month < 10) {
+    month = "0" + month;
+  }
+
+  if (day < 10) {
+    day = "0" + day;
+  }
+
+  dateInput.min = today.getFullYear() + "-" + month + "-" + day;
 }
 
 if (bookingForm && confirmation && confirmSummary) {
   bookingForm.addEventListener("submit", function (event) {
-    event.preventDefault(); // demo site: nothing is sent to a server
+    event.preventDefault();
 
     const name = document.getElementById("name").value.trim();
     const date = document.getElementById("date").value;
     const time = document.getElementById("time").value;
     const guests = document.getElementById("guests").value;
 
-    confirmSummary.textContent = document.documentElement.lang === "ar"
-      ? "شكراً " + name + ". طلب حجز لـ " + guests + " ضيوف بتاريخ " + date + " الساعة " + time + "."
-      : "Thank you, " + name + ". Table for " + guests + " on " + date + " at " + time + ".";
+    if (document.documentElement.lang === "ar") {
+      confirmSummary.textContent =
+        "شكراً " + name + ". طلب حجز لـ " + guests +
+        " ضيوف بتاريخ " + date + " الساعة " + time + ".";
+    } else {
+      confirmSummary.textContent =
+        "Thank you, " + name + ". Table for " + guests +
+        " on " + date + " at " + time + ".";
+    }
 
     bookingForm.hidden = true;
     confirmation.hidden = false;
-    confirmation.focus();
   });
 }
+
 
 /* ---------- 5. Footer year ---------- */
 const yearSpan = document.getElementById("year");
@@ -152,13 +166,21 @@ if (yearSpan) {
   yearSpan.textContent = new Date().getFullYear();
 }
 
-/* ---------- Start-up: reopen the language the visitor chose ---------- */
-let savedLang = "en";
+/* نحدد اللغة التي اختارها الزائر */
+let savedLang;
+
 try {
-  savedLang = localStorage.getItem("bal-lang") || "en";
+  const language = localStorage.getItem("bal-lang");
+
+  if (language) {
+    savedLang = language;
+  } else {
+    savedLang = "en";
+  }
 } catch (error) {
   savedLang = "en";
 }
+
 if (savedLang === "ar") {
   setLanguage("ar");
 }
