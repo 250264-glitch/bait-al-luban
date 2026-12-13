@@ -4,15 +4,16 @@
    changes the page when the user clicks or submits something.
    ========================================================= */
 
-/* ---------- 1. Mobile navigation toggle ---------- */
-const navToggle = document.getElementById("nav-toggle");
-const siteNav = document.getElementById("site-nav");
+/* Mobile menu */
 
-if (navToggle && siteNav) {
-  navToggle.addEventListener("click", function () {
-    const isOpen = siteNav.classList.toggle("is-open");
-    navToggle.setAttribute("aria-expanded", String(isOpen));
-  });
+const menuButton = document.getElementById("nav-toggle");
+const menu = document.getElementById("site-nav");
+
+if (menuButton && menu) {
+    menuButton.addEventListener("click", function() {
+        const isOpen = menu.classList.toggle("is-open");
+        menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
 }
 
 /* ---------- 2. Arabic / English language switch ----------
@@ -62,40 +63,48 @@ if (langButton) {
   });
 }
 
-/* ---------- 3. Menu category filter (menu.html) ---------- */
+/* فلترة الأطباق حسب الزر المختار */
 const filterGroup = document.getElementById("menu-filters");
 const menuGrid = document.getElementById("menu-grid");
 const menuCount = document.getElementById("menu-count");
 
+// تحديث عدد الأطباق الظاهرة
 function updateMenuCount() {
   if (!menuGrid || !menuCount) {
     return;
   }
+
   const shown = menuGrid.querySelectorAll(".dish-card:not(.is-hidden)").length;
-  menuCount.textContent = document.documentElement.lang === "ar"
-    ? "عدد الأطباق المعروضة: " + shown
-    : "Showing " + shown + (shown === 1 ? " dish" : " dishes");
+
+  if (document.documentElement.lang === "ar") {
+    menuCount.textContent = "عدد الأطباق المعروضة: " + shown;
+  } else {
+    menuCount.textContent = "Showing " + shown + " dishes";
+  }
 }
 
 if (filterGroup && menuGrid) {
   filterGroup.addEventListener("click", function (event) {
     const button = event.target.closest(".filter-btn");
+
     if (!button) {
       return;
     }
+
     const category = button.dataset.filter;
 
-    // Highlight the chosen button
+    // تمييز الزر المختار
     filterGroup.querySelectorAll(".filter-btn").forEach(function (btn) {
-      const active = btn === button;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-pressed", String(active));
+      btn.classList.toggle("is-active", btn === button);
     });
 
-    // Show only the cards in that category
+    // إظهار الأطباق المناسبة
     menuGrid.querySelectorAll(".dish-card").forEach(function (card) {
-      const match = category === "all" || card.dataset.category === category;
-      card.classList.toggle("is-hidden", !match);
+      if (category === "all" || card.dataset.category === category) {
+        card.classList.remove("is-hidden");
+      } else {
+        card.classList.add("is-hidden");
+      }
     });
 
     updateMenuCount();
